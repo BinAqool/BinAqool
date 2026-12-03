@@ -133,22 +133,30 @@ const I = {
 };
 const items = [
   CONFIG.whatsapp && {t:"احجز طاولتك على واتساب", s:"ردّ سريع", i:I.wa, p:1,
-    h:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMsg)}`, ev:"Contact"},
+    h:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMsg)}`, ev:"Contact", gaButton:"whatsapp", gaCategory:"contact"},
   CONFIG.menu     && {t:"المنيو", s:"أطباقنا الكويتية", i:I.menu, h:CONFIG.menu, ev:"ViewContent"},
   CONFIG.talabat  && {t:"اطلب دليفري", s:"طلبات", i:I.bag, h:CONFIG.talabat, ev:"InitiateCheckout"},
   CONFIG.elmenus  && {t:"اطلب من إلمنيوز", s:"", i:I.bag, h:CONFIG.elmenus, ev:"InitiateCheckout"},
-  CONFIG.maps     && {t:"الموقع على الخريطة", s:CONFIG.address, i:I.pin, h:CONFIG.maps, ev:"FindLocation"},
-  CONFIG.phone    && {t:"اتصل بنا", s:CONFIG.phone, i:I.phone, h:`tel:${CONFIG.phone}`, ev:"Contact"},
-  CONFIG.instagram&& {t:"إنستغرام", s:"@binaqoolkw", i:I.ig, h:CONFIG.instagram},
-  CONFIG.tiktok   && {t:"تيك توك", s:"@binaqoolkw", i:I.tt, h:CONFIG.tiktok},
-  CONFIG.snapchat && {t:"سناب شات", s:"@bin_aqoolkw", i:I.sc, h:CONFIG.snapchat},
-  CONFIG.facebook && {t:"فيسبوك", s:"", i:I.link, h:CONFIG.facebook}
+  CONFIG.maps     && {t:"الموقع على الخريطة", s:CONFIG.address, i:I.pin, h:CONFIG.maps, ev:"FindLocation", gaButton:"maps", gaCategory:"location"},
+  CONFIG.phone    && {t:"اتصل بنا", s:CONFIG.phone, i:I.phone, h:`tel:${CONFIG.phone}`, ev:"Contact", gaButton:"phone", gaCategory:"contact"},
+  CONFIG.instagram&& {t:"إنستغرام", s:"@binaqoolkw", i:I.ig, h:CONFIG.instagram, gaButton:"instagram", gaCategory:"social"},
+  CONFIG.tiktok   && {t:"تيك توك", s:"@binaqoolkw", i:I.tt, h:CONFIG.tiktok, gaButton:"tiktok", gaCategory:"social"},
+  CONFIG.snapchat && {t:"سناب شات", s:"@bin_aqoolkw", i:I.sc, h:CONFIG.snapchat, gaButton:"snapchat", gaCategory:"social"},
+  CONFIG.facebook && {t:"فيسبوك", s:"", i:I.link, h:CONFIG.facebook, gaButton:"facebook", gaCategory:"social"}
 ].filter(Boolean);
 
 document.getElementById("links").innerHTML = items.map((x,n)=>
-  `<li><a href="${x.h}" ${x.h.startsWith("http")?'target="_blank" rel="noopener"':""} data-ev="${x.ev||""}" class="${x.p?"primary":""}">
+  `<li><a href="${x.h}" ${x.h.startsWith("http")?'target="_blank" rel="noopener"':""} data-ev="${x.ev||""}" data-ga-button="${x.gaButton||""}" data-ga-category="${x.gaCategory||""}" class="${x.p?"primary":""}">
    <svg viewBox="0 0 24 24" aria-hidden="true">${x.i}</svg>
    <span>${x.t}${x.s?`<small>${x.s}</small>`:""}</span></a></li>`).join("");
+
+document.addEventListener("click", e=>{
+  const a=e.target.closest("a[data-ga-button]");
+  if(a && a.dataset.gaButton) gtag('event', 'site_button_click', {
+    button_name: a.dataset.gaButton,
+    button_category: a.dataset.gaCategory
+  });
+});
 
 document.getElementById("info").innerHTML =
   (CONFIG.hours?`<b>المواعيد:</b> ${CONFIG.hours}<br>`:"")+`<b>العنوان:</b> ${CONFIG.address}`;
