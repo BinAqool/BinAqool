@@ -10,6 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Nastaliq+Urdu:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q1T0XMHHXD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Q1T0XMHHXD');
+</script>
 <style>
 :root{
   --olive:#515B43; --deep:#343B2F; --gold:#D9B86F; --char:#181816; --ivory:#F4EEE3; --sage:#8B9277;
@@ -178,10 +185,13 @@ document.getElementById("menuBody").innerHTML=MENU.map(([h,d])=>
  `<div class="sec"><h2>${h}</h2>`+d.map(([n,p,t])=>
  `<div class="dish"><div class="row"><b>${n}</b><span class="pr">${p} ج.م</span></div>${t?`<p>${t}</p>`:""}</div>`).join("")+`</div>`).join("");
 
+let menuWasOpen = false;
 function route(){
   const m=location.hash==="#menu";
   document.getElementById("menuView").hidden=!m;
   document.getElementById("home").hidden=m;
+  if (m && !menuWasOpen) gtag('event', 'menu_open');
+  menuWasOpen = m;
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route); route();
